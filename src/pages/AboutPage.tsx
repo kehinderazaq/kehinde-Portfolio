@@ -1,85 +1,86 @@
-
-import React from 'react';
 import { motion } from 'framer-motion';
-import { IconSparkles, IconArrowUpRight } from '@tabler/icons-react';
+import { Link } from 'react-router-dom';
+import { IconArrowRight, IconArrowUpRight, IconBrandGithub, IconMapPin, IconSparkles } from '@tabler/icons-react';
 import { PageWrapper } from '../components/PageWrapper';
+import { portfolioConfig } from '../store/portfolioData';
+
+const values = [
+  ['01', 'Stay curious', 'Good products start with better questions. I like understanding the real problem before reaching for code.'],
+  ['02', 'Make it legible', 'In an interface or a codebase, clarity creates speed. I optimise for the next person who needs to understand it.'],
+  ['03', 'Care about edges', 'Empty states, keyboard flows, error handling, and responsive details are part of the product—not an afterthought.'],
+  ['04', 'Ship and learn', 'Progress comes from putting thoughtful work in front of people, listening closely, and improving with evidence.'],
+];
 
 export const AboutPage = () => (
-  <PageWrapper title="The Narrative" subtitle="An exploration of technical precision, creative intuition, and the journey of a developer." number="01">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-      <div className="lg:col-span-5 space-y-12">
-        <motion.div 
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1 }}
-          className="aspect-[3/4] bg-white/5 rounded-[3rem] overflow-hidden border border-white/5 relative group"
-        >
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200" alt="Kehinde" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60" />
-          <div className="absolute bottom-10 left-10 right-10">
-            <div className="text-[10px] font-black uppercase tracking-[0.5em] text-[#808000] mb-2">Current Status</div>
-            <div className="text-white font-bold italic text-xl">Engineering at Konvato</div>
-          </div>
-        </motion.div>
-        
-        <div className="p-8 md:p-12 bg-white/5 rounded-[3rem] border border-white/5 backdrop-blur-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-8 opacity-10"><IconSparkles size={64} /></div>
-          <h3 className="text-xl md:text-2xl font-black text-white italic mb-6 md:mb-8">The Philosophy</h3>
-          <p className="text-white/40 leading-relaxed text-base md:text-lg italic font-medium">
-            "I believe in the beauty of invisible architecture. The best code is that which feels natural, performs flawlessly, and disappears into the user experience."
-          </p>
+  <PageWrapper
+    eyebrow="About me"
+    title="A developer with a designer’s eye."
+    subtitle="I enjoy the space where clear thinking, reliable engineering, and memorable interaction meet."
+    number="02"
+  >
+    <section className="about-intro-grid">
+      <motion.div
+        className="identity-card"
+        initial={{ opacity: 0, rotate: -2, y: 20 }}
+        animate={{ opacity: 1, rotate: 0, y: 0 }}
+        transition={{ duration: 0.7 }}
+      >
+        <div className="identity-card__top"><span>Based in the UK</span><IconSparkles size={22} /></div>
+        <div className="identity-card__monogram" aria-hidden="true">KR</div>
+        <div className="identity-card__bottom">
+          <strong>{portfolioConfig.name}</strong>
+          <span>{portfolioConfig.role}</span>
+        </div>
+      </motion.div>
+
+      <div className="about-story">
+        <p className="eyebrow">My perspective</p>
+        <h2>I didn&apos;t get into software just to move pixels or data.</h2>
+        <p className="about-story__lead">
+          I stayed because it lets me turn an unclear idea into something real—something a person can use, understand, and trust.
+        </p>
+        <p>
+          My path began with front-end engineering at AltSchool Africa and grew through product teams where I learned to work across requirements, reusable interfaces, and shared codebases. Today, I&apos;m expanding that view through C# and .NET backend work at Konvato.
+        </p>
+        <p>
+          That mix shapes how I build: I care about what happens behind the interface, how the interface communicates it, and whether the whole thing genuinely helps.
+        </p>
+        <div className="about-story__links">
+          <Link className="button" to="/experience">See my journey <IconArrowRight size={18} /></Link>
+          <a className="text-link" href={portfolioConfig.socials.github} target="_blank" rel="noreferrer">
+            <IconBrandGithub size={18} /> Follow the code
+          </a>
         </div>
       </div>
+    </section>
 
-      <div className="lg:col-span-7 space-y-16 md:space-y-24 py-10">
-        <section className="space-y-8 md:space-y-10">
-          <div className="flex items-center gap-6">
-            <span className="text-3xl md:text-4xl font-black text-[#808000] italic">01.</span>
-            <h2 className="text-[clamp(1.75rem,5vw,3.5rem)] font-black text-white italic tracking-tight leading-none">The Origin</h2>
-          </div>
-          <p className="text-white/60 text-[clamp(1.125rem,2.5vw,1.75rem)] leading-relaxed font-light italic">
-            My journey began with a fascination for how logic could manifest as visual reality. From the early days of AltSchool Africa to building scalable systems at Fanful, I've treated every line of code as a brushstroke in a larger digital canvas.
-          </p>
-        </section>
-
-        <section className="space-y-8 md:space-y-10">
-          <div className="flex items-center gap-6">
-            <span className="text-3xl md:text-4xl font-black text-[#808000] italic">02.</span>
-            <h2 className="text-[clamp(1.75rem,5vw,3.5rem)] font-black text-white italic tracking-tight leading-none">The Craft</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {[
-              { t: "Precision Engineering", d: "Focusing on the micro-interactions that define the macro experience." },
-              { t: "Scalable Logic", d: "Building backend systems that grow with the user base without friction." },
-              { t: "AI Integration", d: "Leveraging the latest in LLMs to accelerate the development lifecycle." },
-              { t: "Visual Intuition", d: "Ensuring that every technical decision serves the aesthetic goal." }
-            ].map((item, i) => (
-              <div key={i} className="space-y-4 p-8 bg-white/5 rounded-3xl border border-white/5 hover:border-[#808000]/30 transition-all group">
-                <h4 className="text-white font-black italic text-lg md:text-xl group-hover:text-[#808000] transition-colors">{item.t}</h4>
-                <p className="text-white/40 text-sm leading-relaxed">{item.d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-8 md:space-y-10">
-          <div className="flex items-center gap-6">
-            <span className="text-3xl md:text-4xl font-black text-[#808000] italic">03.</span>
-            <h2 className="text-[clamp(1.75rem,5vw,3.5rem)] font-black text-white italic tracking-tight leading-none">The Vision</h2>
-          </div>
-          <p className="text-white/60 text-[clamp(1.125rem,2.5vw,1.75rem)] leading-relaxed font-light italic">
-            I'm currently focused on the intersection of .NET backend stability and React frontend fluidity. My goal is to build products that don't just work, but inspire.
-          </p>
-          <div className="pt-10">
-            <button className="group flex items-center gap-6 text-white/40 hover:text-white transition-all">
-              <span className="text-xs font-black uppercase tracking-[0.5em]">View Full Resume</span>
-              <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#808000] group-hover:border-[#808000] transition-all">
-                <IconArrowUpRight size={24} className="group-hover:text-white transition-colors" />
-              </div>
-            </button>
-          </div>
-        </section>
+    <section className="about-values">
+      <div className="section-heading section-heading--split">
+        <div><p className="eyebrow">How I work</p><h2>Principles, not<br /><em>posturing.</em></h2></div>
+        <p className="section-heading__aside">A few ideas I return to when the brief is messy, the deadline is real, and the product has to work.</p>
       </div>
-    </div>
+      <div className="values-list">
+        {values.map(([number, title, copy]) => (
+          <article key={number}>
+            <span>{number}</span><h3>{title}</h3><p>{copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="now-card">
+      <div>
+        <p className="eyebrow">Right now</p>
+        <h2>Building deeper on both sides of the stack.</h2>
+      </div>
+      <div className="now-card__body">
+        <p>Currently focused on dependable .NET services, richer TypeScript applications, and better ways to connect product intent to technical decisions.</p>
+        <div className="now-card__meta">
+          <span><IconMapPin size={17} /> {portfolioConfig.location}</span>
+          <span><i /> {portfolioConfig.availability}</span>
+        </div>
+        <Link className="text-link" to="/contact">Work with me <IconArrowUpRight size={18} /></Link>
+      </div>
+    </section>
   </PageWrapper>
 );
