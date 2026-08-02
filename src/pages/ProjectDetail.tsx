@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import type { CSSProperties } from 'react';
+import { motion } from 'framer-motion';
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -58,6 +59,31 @@ export const ProjectDetail = () => {
               ))}
             </div>
           </section>
+          {project.image && (
+            <section className="detail-section product-walkthrough">
+              <div className="product-walkthrough__heading">
+                <p className="eyebrow">Inside the experience</p>
+                <h2>One platform.<br />Three closer views.</h2>
+              </div>
+              <div className="product-storyboard">
+                {project.contribution.map((item, index) => (
+                  <motion.article
+                    key={item}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.6, delay: index * 0.08 }}
+                  >
+                    <div className={`product-storyboard__crop product-storyboard__crop--${index + 1}`}>
+                      <img src={project.image} alt="" loading="lazy" />
+                    </div>
+                    <span>0{index + 1}</span>
+                    <h3>{item}</h3>
+                  </motion.article>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="detail-section project-reflection">
             <p className="eyebrow">Build perspective</p>
             <blockquote>{project.buildNote}</blockquote>

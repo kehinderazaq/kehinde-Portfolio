@@ -12,7 +12,7 @@ import {
   IconServer,
   IconSparkles,
 } from '@tabler/icons-react';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectShowcase } from '../components/ProjectShowcase';
 import { curatedProjects, portfolioConfig } from '../store/portfolioData';
 
 const containerReveal = {
@@ -37,8 +37,8 @@ const capabilities = [
     number: '02',
     icon: IconServer,
     title: 'Backends that hold up',
-    copy: 'Clear API contracts and pragmatic service architecture built for maintainability, not just the first release.',
-    tools: 'C# · .NET · REST APIs',
+    copy: 'Secure APIs, microservices and pragmatic data architecture built for maintainability, not just the first release.',
+    tools: 'C# · .NET Core · PostgreSQL',
   },
   {
     number: '03',
@@ -74,7 +74,7 @@ export const LandingPage = () => {
               <em>beautifully.</em>
             </motion.h1>
             <motion.p className="hero-lede" variants={itemReveal}>
-              I&apos;m <strong>Kehinde Razaq</strong>, a software developer turning complex ideas into
+              I&apos;m <strong>Kehinde Razaq</strong>, a full-stack software developer turning complex ideas into
               clear, reliable web products—from expressive React interfaces to focused .NET services.
             </motion.p>
             <motion.div className="hero-actions" variants={itemReveal}>
@@ -155,19 +155,13 @@ export const LandingPage = () => {
             </div>
           </div>
 
-          <motion.div
-            className="featured-projects"
-            variants={containerReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-          >
-            {featuredProjects.map((project) => (
-              <div className="featured-project" key={project.id}>
-                <ProjectCard project={project} featured />
+          <div className="project-showcase-list project-showcase-list--home">
+            {featuredProjects.map((project, index) => (
+              <div key={project.id}>
+                <ProjectShowcase project={project} position={index} />
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 

@@ -1,60 +1,56 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { IconArrowRight, IconExternalLink } from '@tabler/icons-react';
+import { Link } from 'react-router-dom';
 import { PageWrapper } from '../components/PageWrapper';
-import { ProjectCard } from '../components/ProjectCard';
-import { curatedProjects, type ProjectCategory } from '../store/portfolioData';
-
-type Filter = 'All' | ProjectCategory;
-const filters: Filter[] = ['All', 'Product', 'Commerce', 'Platform'];
+import { ProjectShowcase } from '../components/ProjectShowcase';
+import { curatedProjects } from '../store/portfolioData';
 
 export const ProjectsPage = () => {
-  const [filter, setFilter] = useState<Filter>('All');
-  const projects = useMemo(
-    () => filter === 'All' ? curatedProjects : curatedProjects.filter((project) => project.category === filter),
-    [filter],
-  );
+  const visualProjects = curatedProjects.filter((project) => project.image);
+  const archiveProjects = curatedProjects.filter((project) => !project.image);
 
   return (
     <PageWrapper
-      eyebrow="Project archive"
-      title="Work with a reason."
-      subtitle="Products, experiments, and focused interface work—each one shaped around a real user journey rather than a stack of features."
+      eyebrow="Selected product stories"
+      title="See the work in motion."
+      subtitle="A closer look at the products, screens, and user journeys I shaped—from the experience people touch to the systems working behind it."
       number="01"
     >
-      <div className="work-toolbar">
-        <div className="filter-group" role="group" aria-label="Filter projects by category">
-          {filters.map((option) => (
-            <button
-              key={option}
-              type="button"
-              className={filter === option ? 'filter-button filter-button--active' : 'filter-button'}
-              onClick={() => setFilter(option)}
-              aria-pressed={filter === option}
-            >
-              {option}
-              <span>{option === 'All' ? curatedProjects.length : curatedProjects.filter((project) => project.category === option).length}</span>
-            </button>
-          ))}
-        </div>
-        <p><strong>{projects.length}</strong> projects in view</p>
+      <div className="showcase-intro">
+        <p>These are not repository cards. Each feature is presented as a product story—with the interface, the core journey, my contribution, and a path into the working platform.</p>
+        <span><i /> Screen-led case studies</span>
       </div>
 
-      <motion.div className="project-grid" layout>
-        <AnimatePresence mode="popLayout">
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.25 }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
+      <div className="project-showcase-list">
+        {visualProjects.map((project, index) => (
+          <div key={project.id}>
+            <ProjectShowcase project={project} position={index} />
+          </div>
+        ))}
+      </div>
+
+      <section className="project-archive" aria-labelledby="project-archive-title">
+        <div className="project-archive__heading">
+          <p className="eyebrow"><span>More work</span> Experiments &amp; builds</p>
+          <h2 id="project-archive-title">The wider archive.</h2>
+          <p>Focused products that sharpened specific parts of my frontend, product, and interaction practice.</p>
+        </div>
+        <div className="project-archive__list">
+          {archiveProjects.map((project) => (
+            <article className="project-archive__row" key={project.id}>
+              <span>{project.index}</span>
+              <div>
+                <small>{project.kicker} · {project.year}</small>
+                <h3>{project.displayName}</h3>
+              </div>
+              <p>{project.description}</p>
+              <div className="project-archive__actions">
+                <Link to={`/project/${project.id}`} aria-label={`Read ${project.displayName} case study`}><IconArrowRight size={20} /></Link>
+                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open live ${project.displayName}`}><IconExternalLink size={19} /></a>}
+              </div>
+            </article>
           ))}
-        </AnimatePresence>
-      </motion.div>
+        </div>
+      </section>
     </PageWrapper>
   );
 };

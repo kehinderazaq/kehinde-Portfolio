@@ -6,6 +6,7 @@ import {
   IconArrowUpRight,
   IconBrandGithub,
   IconBrandLinkedin,
+  IconDownload,
   IconMail,
   IconMenu2,
   IconMoon,
@@ -68,7 +69,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             <span className="brand-mark">KR</span>
             <span className="brand-copy">
               <strong>Kehinde Razaq</strong>
-              <small>Software developer</small>
+              <small>Full-stack developer</small>
             </span>
           </Link>
 
@@ -85,6 +86,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </nav>
 
           <div className="nav-actions">
+            <a className="nav-resume" href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">
+              Résumé <IconDownload size={14} />
+            </a>
             <button
               className="icon-button theme-toggle"
               type="button"
@@ -135,6 +139,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </NavLink>
                 ),
               )}
+              <a href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">
+                <span>07</span>
+                Résumé
+                <IconDownload size={22} />
+              </a>
             </motion.nav>
             <div className="mobile-menu__footer">
               <span>{portfolioConfig.location}</span>
@@ -171,6 +180,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Kehinde Razaq</span>
+            <a href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">Download résumé</a>
             <span>Designed &amp; built in the UK</span>
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
               Back to top <IconArrowUp size={15} />

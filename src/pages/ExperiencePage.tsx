@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { IconArrowUpRight } from '@tabler/icons-react';
+import { IconArrowUpRight, IconDownload } from '@tabler/icons-react';
 import { PageWrapper } from '../components/PageWrapper';
 import { portfolioConfig } from '../store/portfolioData';
 
@@ -15,6 +15,10 @@ export const ExperiencePage = () => (
       <p className="eyebrow">2021 — now</p>
       <p>Every role added a new layer: first strong web foundations, then product collaboration, then broader ownership across the stack.</p>
     </section>
+    <a className="experience-download" href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">
+      <span><small>Full career document</small><strong>Download Kehinde&apos;s résumé</strong></span>
+      <IconDownload size={22} />
+    </a>
     <div className="experience-timeline">
       {portfolioConfig.experience.map((experience, index) => (
         <motion.article

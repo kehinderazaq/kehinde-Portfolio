@@ -42,6 +42,14 @@ export const ExperienceDetail = () => {
               ))}
             </div>
           </section>
+          <section className="detail-section">
+            <p className="eyebrow">Selected impact</p>
+            <div className="impact-list">
+              {experience.achievements.map((achievement, index) => (
+                <article key={achievement}><span>0{index + 1}</span><p>{achievement}</p></article>
+              ))}
+            </div>
+          </section>
         </main>
         <aside className="detail-aside">
           <IconBriefcase size={25} />

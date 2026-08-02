@@ -9,6 +9,15 @@ export interface Experience {
   desc: string;
   tags: string[];
   focus: string[];
+  achievements: string[];
+}
+
+export interface Education {
+  school: string;
+  campus?: string;
+  degree: string;
+  period: string;
+  status: 'Current' | 'Completed';
 }
 
 export interface Project {
@@ -34,9 +43,9 @@ export interface Project {
 export const portfolioConfig = {
   name: 'Kehinde Razaq',
   shortName: 'Kehinde',
-  role: 'Software Developer',
+  role: 'Full-Stack Software Developer',
   headline: 'I build the useful, beautifully.',
-  bio: 'Software developer building thoughtful web products from polished React interfaces to dependable .NET services.',
+  bio: 'Full-stack software developer specialising in React, TypeScript, C# and .NET, with a record of improving performance across fast-paced product teams.',
   githubUsername: 'Goldpurp',
   location: 'United Kingdom',
   timezone: 'UK time',
@@ -44,59 +53,91 @@ export const portfolioConfig = {
   availability: 'Open to selected opportunities',
   socials: {
     github: 'https://github.com/Goldpurp',
-    linkedin: 'https://linkedin.com/in/kehinderazaq',
+    linkedin: 'https://www.linkedin.com/in/goldpurp',
     twitter: 'https://twitter.com/kehinderazaq',
   },
+  education: [
+    {
+      school: 'Ulster University',
+      campus: 'Manchester campus',
+      degree: 'MSc Computer Science and Technology',
+      period: '2026 — Present',
+      status: 'Current',
+    },
+    {
+      school: 'Tai Solarin University of Education',
+      degree: 'BSc Computer Science',
+      period: '2016 — 2021',
+      status: 'Completed',
+    },
+  ] satisfies Education[],
+  languages: [
+    { name: 'English', level: 'Fluent' },
+    { name: 'American Sign Language', level: 'Intermediate' },
+  ],
   experience: [
     {
       id: 'konvato-intern',
-      title: 'Backend Engineering Intern',
+      title: 'Backend Engineer',
       company: 'Konvato',
       period: 'Present',
-      dates: 'Oct 2025 — Present',
-      desc: 'Working with backend and full-stack engineers to bring a startup product to life through backend logic and APIs built with C# and .NET.',
-      tags: ['C#', '.NET', 'APIs', 'Backend'],
-      focus: ['Backend feature delivery', 'API implementation', 'Cross-functional engineering'],
+      dates: '2025 — Present',
+      desc: 'Designing scalable server-side features, microservices and secure RESTful APIs with C# and .NET Core while improving data and delivery performance.',
+      tags: ['C#', '.NET Core', 'PostgreSQL', 'Microservices', 'AWS'],
+      focus: ['Secure APIs and microservices', 'PostgreSQL schema and query optimisation', 'Cloud-aligned backend architecture'],
+      achievements: [
+        'Designed and implemented 5+ scalable server-side features, microservices and secure RESTful APIs.',
+        'Improved complex PostgreSQL query response times by 25% through schema and query optimisation.',
+        'Helped reduce deployment cycles by 15% through cross-functional delivery and efficient engineering practices.',
+        'Proactively refactored four core codebase components to improve quality and maintainability.',
+      ],
     },
     {
       id: 'fanful-junior',
-      title: 'Junior Developer',
+      title: 'Software Developer',
       company: 'Fanful',
       period: '2024—25',
-      dates: 'Aug 2024 — May 2025',
-      desc: 'Built and maintained front-end features with the engineering team, translating product requirements into functional, user-friendly interfaces.',
-      tags: ['React', 'TypeScript', 'UI/UX', 'Code Review'],
-      focus: ['Frontend feature delivery', 'Product requirements', 'Team code reviews'],
+      dates: '2024 — 2025',
+      desc: 'Engineered accessible React interfaces, integrated REST APIs and improved application performance while contributing to planning, testing and peer review.',
+      tags: ['React', 'TypeScript', 'Tailwind CSS', 'REST APIs', 'Testing'],
+      focus: ['Accessible product interfaces', 'Frontend and REST API integration', 'Performance and platform stability'],
+      achievements: [
+        'Engineered and maintained 12+ front-end features across three primary application tracks.',
+        'Improved application performance by 30% and increased page-load speed by 20%.',
+        'Integrated real-time REST API data flows supporting 5,000+ active users.',
+        'Diagnosed complex bugs and contributed test cases toward 90%+ test coverage.',
+      ],
     },
     {
       id: 'weddn-frontend',
-      title: 'Front-End Developer',
+      title: 'Software Developer',
       company: 'Weddn',
-      period: '2024',
-      dates: 'Oct 2024 — Dec 2024',
-      desc: 'Designed and built responsive user-facing interfaces in close collaboration with a small startup engineering team.',
-      tags: ['React', 'Responsive Design', 'Frontend'],
-      focus: ['Responsive interfaces', 'UI implementation', 'Startup collaboration'],
-    },
-    {
-      id: 'fanful-intern',
-      title: 'Software Development Intern',
-      company: 'Fanful',
-      period: '2023',
-      dates: 'Mar 2023 — Aug 2023',
-      desc: 'Supported feature development by building UI components and contributing to a shared codebase with modern version-control practices.',
-      tags: ['UI Components', 'Git', 'Collaboration'],
-      focus: ['Reusable UI components', 'Shared codebases', 'Version control'],
+      period: '2022—24',
+      dates: '2022 — 2024',
+      desc: 'Built responsive, high-fidelity product interfaces and reusable component systems while improving page speed, compatibility and registration workflows.',
+      tags: ['Responsive UI', 'Component Systems', 'Performance', 'Cross-browser'],
+      focus: ['High-fidelity interface implementation', 'Reusable component architecture', 'Web performance and compatibility'],
+      achievements: [
+        'Constructed 20+ reusable UI components to accelerate future development cycles.',
+        'Reduced user bounce rate by 12% through responsive and intuitive interface work.',
+        'Cut page-load time by 1.2 seconds through performance and compatibility optimisation.',
+        'Automated registration workflows that contributed to an 18% increase in customer retention.',
+      ],
     },
     {
       id: 'altschool-junior',
-      title: 'Junior Front-End Engineer',
+      title: 'Front-End Engineer Intern',
       company: 'AltSchool Africa',
-      period: '2021—23',
-      dates: 'Aug 2021 — Jan 2023',
-      desc: 'Built responsive interfaces, improved user experience, and grew through team projects and collaborative code review.',
-      tags: ['React', 'JavaScript', 'CSS', 'Teamwork'],
-      focus: ['Frontend foundations', 'Responsive design', 'Collaborative learning'],
+      period: '2021—22',
+      dates: '2021 — 2022',
+      desc: 'Developed strong frontend engineering foundations through responsive product work, peer review, agile teamwork and production-focused mentorship.',
+      tags: ['React', 'JavaScript', 'Git', 'State Management'],
+      focus: ['Responsive UI foundations', 'State and component design', 'Git-based team delivery'],
+      achievements: [
+        'Built 3+ real-world web applications while developing clean-code and state-management practices.',
+        'Used Git and GitHub workflows within an agile team environment.',
+        'Delivered production-ready frontend features under senior engineering mentorship.',
+      ],
     },
   ] satisfies Experience[],
 };
@@ -128,7 +169,7 @@ export const curatedProjects: Project[] = [
     kicker: 'Guest booking experience',
     description: 'A customer-facing hotel experience for discovering rooms, making reservations, checking out, and managing an account.',
     image: '/projects/moore-hotel-userface.png',
-    liveUrl: 'https://moore-hotel-userface.vercel.app',
+    liveUrl: 'https://moorehotelandsuites.com',
     html_url: 'https://github.com/Goldpurp/MooreHotelAndsuites-UserFace',
     language: 'TypeScript',
     topics: ['React', 'TypeScript', 'Booking', 'UX Design'],
