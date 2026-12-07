@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
@@ -6,29 +8,22 @@ interface PageWrapperProps {
   title: string;
   eyebrow: string;
   subtitle?: string;
-  number?: string;
 }
 
-export const PageWrapper = ({ children, title, eyebrow, subtitle, number }: PageWrapperProps) => (
+export const PageWrapper = ({ children, title, eyebrow, subtitle }: PageWrapperProps) => (
   <motion.div className="page" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-    <section className="page-hero">
-      <div className="container page-hero__grid">
-        <div>
-          <p className="eyebrow">
-            {number && <span>{number}</span>}
-            {eyebrow}
-          </p>
-          <motion.h1
-            initial={{ y: 36, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {title}
-          </motion.h1>
-        </div>
-        {subtitle && <p className="page-hero__intro">{subtitle}</p>}
-      </div>
-    </section>
-    <div className="container page-content">{children}</div>
+    <header className="page-head wrap">
+      <p className="mono">{eyebrow}</p>
+      <motion.h1
+        className="display"
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {title}
+      </motion.h1>
+      {subtitle && <p className="lede">{subtitle}</p>}
+    </header>
+    <div className="wrap page-body">{children}</div>
   </motion.div>
 );

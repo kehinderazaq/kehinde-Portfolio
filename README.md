@@ -1,22 +1,15 @@
 # Kehinde Razaq — Portfolio
 
-A curated full-stack software developer portfolio built around selected product work, measurable professional experience, education, and a practical engineering toolkit.
-
-## Highlights
-
-- Editorial, responsive design with dark and light themes
-- Curated project archive with category filters and case-study routes
-- Professional timeline and role details
-- Downloadable résumé and education profile
-- Accessible navigation, focus states, reduced-motion support, and semantic content
-- Functional contact flow that opens a pre-filled email draft
-- SEO, structured profile data, social metadata, and a custom sharing card
-
-## Run locally
+Next.js (App Router) + React 19 + TypeScript + framer-motion.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # run the production build
 ```
 
-Use `npm run lint` for the TypeScript check and `npm run build` for a production build.
+- Content lives in `src/store/portfolioData.ts` and `src/store/notes.ts`.
+- Pages are in `src/app` (routes + SEO metadata) and `src/views` (page UI).
+- Résumé: replace `public/Kehinde-Razaq-CV.pdf`.
+- Set `NEXT_PUBLIC_SITE_URL` to your real domain for correct share links and sitemap.
