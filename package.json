@@ -1,25 +1,24 @@
 {
   "name": "kehinde-portfolio",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "version": "0.1.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@tabler/icons-react": "3.2.0",
-    "framer-motion": "12.23.26",
+    "@tabler/icons-react": "^3.55.0",
+    "framer-motion": "^12.43.0",
+    "next": "^16.0.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "react-router-dom": "^7.13.0"
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
-    "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3"
   }
 }

@@ -1,177 +1,284 @@
+'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { 
-  IconTerminal2, 
-  IconX, 
-  IconMenu2, 
-  IconBrandGithub, 
-  IconBrandLinkedin, 
-  IconBrandTwitter, 
-  IconMail, 
-  IconArrowUpRight 
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  IconArrowUpRight,
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconDownload,
+  IconMail, IconPhone,
+  IconMoon,
+  IconSun,
+  IconX,
 } from '@tabler/icons-react';
-import { portfolioConfig } from '../store/portfolioData';
+import { Cursor } from './Cursor';
+import { curatedProjects, portfolioConfig } from '../store/portfolioData';
 
-export const Layout = ({ children }: { children: React.ReactNode }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+const routes = [
+  { to: '/', label: 'Home', note: 'Start here' },
+  { to: '/projects', label: 'Work', note: `${curatedProjects.length} selected projects` },
+  { to: '/notes', label: 'Notes', note: 'Short write-ups' },
+  { to: '/about', label: 'About', note: 'Background and education' },
+  { to: '/experience', label: 'Journey', note: 'Roles and impact' },
+  { to: '/skills', label: 'Toolkit', note: 'Tools and process' },
+  { to: '/contact', label: 'Contact', note: 'Say hello' },
+];
+
+const sectionFor = (path: string) => {
+  if (path === '/') return routes[0];
+  if (path.startsWith('/project')) return routes[1];
+  return routes.find((route) => route.to !== '/' && path.startsWith(route.to)) ?? routes[0];
+};
+
+type Theme = 'dark' | 'light';
+
+const readTime = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }).format(new Date());
+
+const Mark = () => <span className="brand-mark" aria-hidden="true" />;
+
+export const Layout = ({ children }: { children: ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  const [pct, setPct] = useState(0);
+  const [time, setTime] = useState('');
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [themeReady, setThemeReady] = useState(false);
+  const pathname = usePathname() ?? '/';
+  const raw = useMotionValue(0);
+  const progress = useSpring(raw, { stiffness: 130, damping: 30, restDelta: 0.001 });
+  const section = sectionFor(pathname);
+  const panelRef = useRef<HTMLElement>(null);
+  const openBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    setTime(readTime());
+    const timer = window.setInterval(() => setTime(readTime()), 30000);
+    return () => window.clearInterval(timer);
   }, []);
 
-  const navigateTo = (path: string) => {
-    navigate(path);
-    setIsMenuOpen(false);
-    window.scrollTo(0, 0);
-  };
+  useEffect(() => {
+    if (window.localStorage.getItem('portfolio-theme') === 'light') setTheme('light');
+    setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!themeReady) return;
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme, themeReady]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      raw.set(value);
+      setPct(Math.round(value * 100));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      observer.disconnect();
+    };
+  }, [raw]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) closeBtnRef.current?.focus();
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (event.key === 'Escape') {
+        setOpen((v) => {
+          if (v) openBtnRef.current?.focus();
+          return false;
+        });
+      } else if (event.key.toLowerCase() === 'm' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        setOpen((v) => !v);
+      } else if (event.key === 'Tab' && panelRef.current) {
+        const items = panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white/80 font-sans selection:bg-[#808000]/40 overflow-x-hidden">
-      {/* MOBILE SCROLL PROGRESS BAR */}
-      <motion.div 
-        className="fixed top-0 left-0 right-0 h-1 bg-[#808000] z-[120] origin-left sm:hidden" 
-        style={{ scaleX }} 
-      />
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Cursor />
 
-      {/* NAVBAR */}
-      <nav className={`fixed top-0 inset-x-0 h-[clamp(4rem,8vh,6rem)] z-[100] transition-all duration-300 ${scrolled ? 'bg-[#050505]/90 backdrop-blur-xl border-b border-white/5' : ''}`}>
-        <div className="w-full max-w-[180rem] px-[clamp(1rem,5vw,8rem)] mx-auto flex justify-between items-center h-full">
-          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => navigateTo('/')}>
-            <div className="w-[clamp(2.5rem,3vw,3.5rem)] h-[clamp(2.5rem,3vw,3.5rem)] bg-[#808000] rounded-lg flex items-center justify-center text-white shadow-lg shadow-[#808000]/20 group-hover:rotate-12 transition-transform">
-              <IconTerminal2 size={24} />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[clamp(1rem,1.2vw,1.5rem)] font-black tracking-tight text-white uppercase italic leading-none">DevPortfolio</span>
-            </div>
-          </div>
-          
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-[clamp(1.5rem,3vw,4rem)]">
-            {['About', 'Projects', 'Skills', 'Experience', 'Contact'].map(item => (
-              <button 
-                key={item} 
-                onClick={() => navigateTo(`/${item.toLowerCase()}`)} 
-                className={`text-[clamp(0.7rem,1vw,0.8rem)] font-bold uppercase tracking-[0.2em] transition-all ${location.pathname === `/${item.toLowerCase()}` ? 'text-[#808000]' : 'text-white/40 hover:text-white'}`}
-              >
-                {item}
-              </button>
-            ))}
-            <button 
-              onClick={() => navigateTo('/contact')}
-              className="px-[clamp(1.5rem,2vw,2.5rem)] py-[clamp(0.6rem,1vh,1rem)] bg-[#808000] rounded-lg text-[clamp(0.7rem,1vw,0.8rem)] font-black uppercase tracking-widest text-white shadow-xl shadow-[#808000]/20 hover:opacity-90 transition-all active:scale-95"
-            >
-              Hire Me
-            </button>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden text-white bg-white/5 p-2 rounded-xl border border-white/10 active:scale-95 transition-all">
-            <AnimatePresence mode="wait">
-              {isMenuOpen ? <motion.div key="x" initial={{rotate:-90}} animate={{rotate:0}}><IconX /></motion.div> : <motion.div key="m" initial={{rotate:90}} animate={{rotate:0}}><IconMenu2 /></motion.div>}
-            </AnimatePresence>
+      <header className="site-header">
+        <Link className="brand" href="/" aria-label="Kehinde Razaq, home">
+          <Mark />
+          <span className="brand-text">
+            <strong>Kehinde Razaq</strong>
+            <small>Full-stack developer</small>
+          </span>
+        </Link>
+        <p className="mono header-section" aria-live="polite">
+          <b suppressHydrationWarning>{section.label}</b>
+        </p>
+        <div className="header-actions">
+          <button
+            className="round-btn"
+            type="button"
+            onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? <IconSun size={18} /> : <IconMoon size={18} />}
+          </button>
+          <button
+            ref={openBtnRef}
+            className="menu-btn"
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+          >
+            <span className="menu-lines" aria-hidden="true"><i /><i /></span>
+            Menu <kbd>M</kbd>
           </button>
         </div>
-      </nav>
+      </header>
 
-      {/* MOBILE MENU */}
       <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            className="fixed inset-0 z-[90] bg-[#050505] pt-32 px-8 lg:hidden flex flex-col gap-8"
-          >
-            {['About', 'Projects', 'Skills', 'Experience', 'Contact'].map((item, i) => (
-              <motion.button 
-                key={item} 
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.1 }}
-                onClick={() => navigateTo(`/${item.toLowerCase()}`)}
-                className={`text-[clamp(2rem,8vw,4rem)] font-black italic text-left uppercase tracking-tighter ${location.pathname === `/${item.toLowerCase()}` ? 'text-[#808000]' : 'text-white'}`}
-              >
-                {item}
-              </motion.button>
-            ))}
-            <div className="mt-auto pb-12 flex gap-8">
-              {[
-                { icon: IconBrandGithub, url: portfolioConfig.socials.github },
-                { icon: IconBrandLinkedin, url: portfolioConfig.socials.linkedin },
-                { icon: IconMail, url: `mailto:${portfolioConfig.email}` }
-              ].map((item, i) => (
-                <motion.a
-                  key={i}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 + (i * 0.1) }}
-                  whileHover={{ scale: 1.2, color: '#808000' }}
-                  className="text-white/40 transition-colors"
-                >
-                  <item.icon size={32} />
-                </motion.a>
-              ))}
+        {open && (
+          <>
+            <motion.div
+              key="scrim"
+              className="menu-scrim"
+              onClick={close}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35 }}
+            />
+            <motion.aside
+              key="panel"
+              ref={panelRef}
+              className="menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+            >
+              <div className="menu-top">
+                <span className="mono">Menu</span>
+                <button ref={closeBtnRef} className="round-btn" type="button" onClick={() => { close(); openBtnRef.current?.focus(); }} aria-label="Close menu">
+                  <IconX size={18} />
+                </button>
+              </div>
+
+              <nav className="menu-nav" aria-label="Primary">
+                {routes.map((route, i) => {
+                  const active = route.to === '/' ? pathname === '/' : section.to === route.to;
+                  return (
+                    <motion.div
+                      key={route.to}
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.25 + i * 0.045, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Link href={route.to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={close}>
+                        <span className="menu-label">{route.label}</span>
+                        <span className="menu-note">{route.note}</span>
+                        <IconArrowUpRight size={22} aria-hidden="true" />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+
+              <div className="menu-work">
+                <p className="mono">Selected work</p>
+                {curatedProjects.map((project) => (
+                  <Link key={project.id} href={`/project/${project.id}`} onClick={close} className="menu-proj">
+                    {project.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={project.image} alt="" width={52} height={33} loading="lazy" />
+                    ) : (
+                      <span className="menu-thumb" />
+                    )}
+                    <span>{project.displayName}</span>
+                    <small className="mono">{project.year}</small>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="menu-foot">
+                <a className="btn menu-cv" href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">
+                  Download résumé <IconDownload size={18} />
+                </a>
+                <div className="menu-links">
+                  <a href={`mailto:${portfolioConfig.email}`} aria-label="Email"><IconMail size={18} /></a>
+                  <a href={portfolioConfig.phoneHref} aria-label="Call"><IconPhone size={18} /></a>
+                  <a href={portfolioConfig.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconBrandGithub size={18} /></a>
+                  <a href={portfolioConfig.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconBrandLinkedin size={18} /></a>
+                  <p className="mono">UK {time}</p>
+                </div>
+                <p className="menu-status"><i aria-hidden="true" />{portfolioConfig.availability}</p>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      <div className="rail" aria-hidden="true"><motion.i style={{ scaleY: progress }} /></div>
+      <p className="pct" aria-hidden="true">{String(pct).padStart(3, '0')}%</p>
+
+      <main id="main-content">{children}</main>
+
+      <footer className="site-footer">
+        <div className="wrap">
+          <p className="mono" style={{ marginBottom: 24 }}>{portfolioConfig.availability}</p>
+          <Link className="footer-cta" href="/contact">Let&apos;s talk.</Link>
+          <div className="footer-row">
+            <span className="mono">© {new Date().getFullYear()} Kehinde Razaq</span>
+            <div className="socials mono">
+              <a href={portfolioConfig.socials.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={portfolioConfig.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href={`mailto:${portfolioConfig.email}`}>Email</a>
+              <a href={portfolioConfig.phoneHref}>{portfolioConfig.phone}</a>
+              <a href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">Résumé</a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <main>{children}</main>
-
-      {/* BACK TO TOP BUTTON */}
-      <AnimatePresence>
-        {scrolled && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-8 right-8 z-[110] w-12 h-12 bg-[#808000] text-white rounded-full flex items-center justify-center shadow-2xl shadow-[#808000]/40 hover:opacity-90 transition-all active:scale-90"
-          >
-            <IconArrowUpRight className="-rotate-45" size={24} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* FOOTER */}
-      <footer className="py-[clamp(3rem,8vh,6rem)] border-t border-white/5 bg-[#050505] relative overflow-hidden">
-        <div className="max-w-[180rem] mx-auto px-[clamp(1rem,5vw,8rem)] flex flex-col items-center gap-10">
-           <div className="flex gap-8">
-              {[
-                { Icon: IconBrandGithub, url: portfolioConfig.socials.github },
-                { Icon: IconBrandLinkedin, url: portfolioConfig.socials.linkedin },
-                { Icon: IconBrandTwitter, url: portfolioConfig.socials.twitter }
-              ].map((item, i) => (
-                <motion.a 
-                  key={i} 
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.25, color: '#808000' }}
-                  className="text-white/20 transition-colors"
-                >
-                  <item.Icon size={32} />
-                </motion.a>
-              ))}
-           </div>
-           <div className="text-center space-y-4">
-              <p className="text-[clamp(0.6rem,2vw,0.75rem)] font-mono text-white/30 uppercase tracking-[0.6em] font-black italic">Designed & Built by Kehinde Razaq.</p>
-              <p className="text-[clamp(0.55rem,1.5vw,0.65rem)] font-mono text-white/10 uppercase tracking-[0.4em] font-black italic">Powered by React, .NET & Tailwind.</p>
-           </div>
-           <div className="w-20 h-px bg-white/5" />
-           <p className="text-[clamp(0.55rem,1.5vw,0.65rem)] text-white/10 uppercase tracking-[0.3em] font-black">© 2024 DEV_LABS STUDIO</p>
+            <button className="mono" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              Back to top ↑
+            </button>
+          </div>
         </div>
       </footer>
     </div>

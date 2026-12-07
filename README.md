@@ -1,20 +1,15 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Kehinde Razaq — Portfolio
 
-# Run and deploy your AI Studio app
+Next.js (App Router) + React 19 + TypeScript + framer-motion.
 
-This contains everything you need to run your app locally.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # run the production build
+```
 
-View your app in AI Studio: https://ai.studio/apps/4b6818a3-ef24-4a86-852d-558b5313d86e
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Content lives in `src/store/portfolioData.ts` and `src/store/notes.ts`.
+- Pages are in `src/app` (routes + SEO metadata) and `src/views` (page UI).
+- Résumé: replace `public/Kehinde-Razaq-CV.pdf`.
+- Set `NEXT_PUBLIC_SITE_URL` to your real domain for correct share links and sitemap.
