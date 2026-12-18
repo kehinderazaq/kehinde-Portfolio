@@ -39,11 +39,11 @@ export const ExperienceDetail = ({ id }: { id: string }) => {
         </div>
         <h2 className="display block-title">Areas of focus</h2>
         <div className="list">
-          {job.focus.map((item, i) => <div key={item}><span className="mono">0{i + 1}</span><h3 style={{ gridColumn: '2 / -1' }}>{item}</h3></div>)}
+          {job.focus.map((item, i) => <div key={item}><span className="mono">0{i + 1}</span><h3>{item}</h3></div>)}
         </div>
         <h2 className="display block-title">Selected impact</h2>
         <div className="list">
-          {job.achievements.map((item, i) => <div key={item}><span className="mono">0{i + 1}</span><p style={{ gridColumn: '2 / -1', color: 'var(--text)', fontSize: '1.15rem' }}>{item}</p></div>)}
+          {job.achievements.map((item, i) => <div key={item}><span className="mono">0{i + 1}</span><p style={{ color: 'var(--text)', fontSize: '1.15rem' }}>{item}</p></div>)}
         </div>
         <Link className="next" href={`/experience/${next.id}`} style={{ marginTop: 'clamp(64px, 9vw, 120px)' }}>
           <span><span className="mono">Next role</span><strong>{next.company}</strong></span>

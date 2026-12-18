@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import {
   IconArrowUpRight,
   IconBrandGithub,
@@ -12,8 +12,20 @@ import {
 import { PageWrapper } from '../components/PageWrapper';
 import { portfolioConfig } from '../store/portfolioData';
 
+const PROJECT_TYPES = [
+  'Product interface',
+  'Frontend development',
+  'Full-stack web application',
+  'Backend / API development',
+  'Something else',
+] as const;
+
 export const ContactPage = () => {
   const [copied, setCopied] = useState(false);
+  const formHeadingId = useId();
+  const nameId = useId();
+  const emailId = useId();
+  const messageId = useId();
 
   const copyEmail = async () => {
     if (navigator.clipboard) {
@@ -70,26 +82,89 @@ export const ContactPage = () => {
           </button>
         </div>
 
-        <form onSubmit={sendMessage}>
-          <div className="field-row">
-            <label><span>Your name</span><input name="name" type="text" placeholder="Ada Lovelace" autoComplete="name" required /></label>
-            <label><span>Email address</span><input name="email" type="email" placeholder="ada@company.com" autoComplete="email" required /></label>
+        <section className="contact-form-card" aria-labelledby={formHeadingId}>
+          <div className="contact-form-head">
+            <div className="contact-form-meta">
+              <span className="contact-badge">
+                <i className="status-dot" aria-hidden="true" />
+                Start a project
+              </span>
+              <span className="mono">Usually replies within 24h</span>
+            </div>
+            <h2 id={formHeadingId} className="contact-form-title">Send a brief</h2>
           </div>
-          <label>
-            <span>What are you looking to build?</span>
-            <select name="project" defaultValue="">
-              <option value="" disabled>Select a project type</option>
-              <option>Product interface</option>
-              <option>Frontend development</option>
-              <option>Full-stack web application</option>
-              <option>Backend / API development</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label><span>Tell me about it</span><textarea name="message" placeholder="A little context and where you need help..." rows={6} required /></label>
-          <button className="btn" type="submit">Open email draft <IconSend size={18} /></button>
-          <p className="small">This opens your email app with everything filled in. You stay in control of the final message.</p>
-        </form>
+
+          <form className="contact-form" onSubmit={sendMessage} aria-labelledby={formHeadingId}>
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor={nameId}>
+                  Your name <span className="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={nameId}
+                  name="name"
+                  type="text"
+                  placeholder="Ada Lovelace"
+                  autoComplete="name"
+                  enterKeyHint="next"
+                  required
+                />
+              </div>
+              <div className="field">
+                <label htmlFor={emailId}>
+                  Email address <span className="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={emailId}
+                  name="email"
+                  type="email"
+                  placeholder="ada@company.com"
+                  autoComplete="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  required
+                />
+              </div>
+            </div>
+
+            <fieldset className="project-fieldset">
+              <legend>What are you looking to build?</legend>
+              <div className="project-options">
+                {PROJECT_TYPES.map((type) => (
+                  <label key={type} className="project-option">
+                    <input className="visually-hidden" type="radio" name="project" value={type} />
+                    <span className="project-option-label">{type}</span>
+                    <span className="project-radio" aria-hidden="true" />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="field">
+              <label htmlFor={messageId}>
+                Tell me about it <span className="req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id={messageId}
+                name="message"
+                placeholder="A little context and where you need help..."
+                rows={5}
+                required
+              />
+            </div>
+
+            <div className="contact-form-foot">
+              <button className="btn contact-submit" type="submit">
+                Open email draft <IconSend size={18} aria-hidden="true" />
+              </button>
+              <p className="small">
+                This opens your email app with everything filled in. You stay in control of the final message.
+              </p>
+            </div>
+          </form>
+        </section>
       </div>
     </PageWrapper>
   );
