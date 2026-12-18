@@ -211,7 +211,7 @@ export const LandingPage = () => (
         <div className="notes">
           {notes.slice(0, 2).map((note) => (
             <Link key={note.id} href="/notes" className="note">
-              <div style={{ display: 'grid', gridTemplateColumns: '130px 1fr', gap: 24, padding: '28px 0' }}>
+              <div className="note-link-row">
                 <span className="mono">{note.date}</span>
                 <div><h3>{note.title}</h3><p style={{ color: 'var(--muted)', marginTop: 8 }}>{note.summary}</p></div>
               </div>

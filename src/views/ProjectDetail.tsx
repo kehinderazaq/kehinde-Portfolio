@@ -68,7 +68,7 @@ export const ProjectDetail = ({ name }: { name: string }) => {
         <h2 className="display block-title">What I built</h2>
         <div className="list">
           {project.contribution.map((item, i) => (
-            <div key={item}><span className="mono">0{i + 1}</span><h3 style={{ gridColumn: '2 / -1' }}>{item}</h3></div>
+            <div key={item}><span className="mono">0{i + 1}</span><h3>{item}</h3></div>
           ))}
         </div>
 
