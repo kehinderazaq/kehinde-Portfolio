@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../lib/site';
 import { AboutPage } from '../../views/AboutPage';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'Background, principles and education of Kehinde Razaq, a full-stack developer working across React, TypeScript, C# and .NET.',
-  alternates: { canonical: '/about' },
-};
+export const metadata = pageMetadata(
+  'About',
+  'Background, principles and education of Kehinde Razaq, a full-stack developer working across C#, .NET, PostgreSQL and React.',
+  '/about',
+);
 
 export default function Page() {
   return <AboutPage />;

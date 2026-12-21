@@ -3,26 +3,26 @@
 import { PageWrapper } from '../components/PageWrapper';
 
 const groups = [
-  { title: 'Frontend engineering', copy: 'Responsive, mobile-first interfaces with clear component boundaries and sensible states.', items: ['TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Chakra UI', 'Mobile-first layouts', 'Responsive architecture'] },
-  { title: 'Backend architecture', copy: 'Secure services and endpoints built around readable contracts and maintainable logic.', items: ['C#', '.NET Core', 'ASP.NET Core', 'RESTful API design', 'Microservices', 'Server-side logic'] },
-  { title: 'Database management', copy: 'Relational data modelled properly and queried quickly, even as it grows.', items: ['PostgreSQL', 'Relational schema design', 'Query optimisation'] },
-  { title: 'AI-assisted engineering', copy: 'AI used to shorten delivery cycles and improve code, with human judgement on every change.', items: ['AI-driven workflows', 'Prompt engineering', 'AI-assisted code refactoring'] },
-  { title: 'DevOps and tools', copy: 'Release practices that carry a product from a local build to a dependable launch.', items: ['Git', 'GitHub', 'Azure', 'CI/CD pipelines', 'Playwright', 'n8n automation', 'Version control'] },
-  { title: 'Methods and integration', copy: 'Working in agile teams and connecting every layer so the product behaves as one.', items: ['Full-stack integration', 'Writing test cases', 'AI-assisted testing', 'Agile / Scrum', 'Sprint planning', 'Peer code reviews'] },
+  { title: 'Backend and APIs', copy: 'The part your customers never see but always feel. Secure services that keep working as you grow.', items: ['C#', '.NET Core', 'ASP.NET Core', 'RESTful API design', 'Microservices', 'Stripe payments'] },
+  { title: 'Databases', copy: 'Your data kept organised, consistent and quick to reach, so pages do not slow down as records pile up.', items: ['PostgreSQL', 'Supabase', 'Relational schema design', 'Query optimisation'] },
+  { title: 'Websites and apps', copy: 'Clear, fast interfaces that people understand the first time, on a phone or a desktop.', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Chakra UI', 'React Native', 'Responsive, mobile-first layouts'] },
+  { title: 'AI and automation', copy: 'Hours of copying, chasing and replying handed to workflows and AI agents, so your team can do the work that needs people.', items: ['n8n workflows', 'Webhooks', 'HTTP / REST nodes', 'Cron triggers', 'Error handling', 'Autonomous AI agents', 'Tool calling', 'RAG', 'Agent memory', 'LLM API integration', 'Cross-platform data sync / ETL', 'Prompt engineering', 'AI-assisted code refactoring'] },
+  { title: 'Testing and quality', copy: 'Problems found before your customers find them. I check the full journey, across browsers, for speed, access and search.', items: ['End-to-end testing (Playwright)', 'Visual regression', 'Cross-browser (Chromium, Firefox, WebKit)', 'Accessibility (axe-core, WAVE, keyboard-only)', 'Performance (Lighthouse, Sitespeed.io)', 'SEO and link audits (Screaming Frog)', 'Production smoke tests'] },
+  { title: 'Delivery and teamwork', copy: 'Small, reviewed releases and regular updates, so you always know where the work stands.', items: ['Git', 'GitHub', 'CI/CD', 'Agile / Scrum', 'Sprint planning', 'Peer code reviews', 'Microsoft Azure (MSc projects)'] },
 ];
 
 const process = [
-  ['Shape', 'Break the brief into a clear product and technical plan.'],
-  ['Build', 'Work in focused, reviewable slices with readable decisions.'],
-  ['Check', 'Test behaviour, edge cases, accessibility and responsiveness.'],
-  ['Ship', 'Release, observe, learn, and improve the next decision.'],
+  ['Shape', 'We agree the problem, what success looks like and a clear plan.'],
+  ['Build', 'You see progress in small working pieces, not one big reveal at the end.'],
+  ['Check', 'I test the real journeys, the edge cases, accessibility and every screen size.'],
+  ['Ship', 'It goes live, we see how people use it, and we improve from there.'],
 ];
 
 export const SkillsPage = () => (
   <PageWrapper
     eyebrow="Toolkit"
-    title="The stack serves the outcome."
-    subtitle="Tools matter, but choosing and connecting them well matters more."
+    title="Skills that get products finished."
+    subtitle="Add me to your team, give me the whole build, or just the part you are missing. Here is what I use, and what it does for you."
   >
     <div className="list">
       {groups.map((group) => (

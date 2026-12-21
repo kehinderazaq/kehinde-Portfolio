@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ProjectDetail } from '../../../views/ProjectDetail';
+import { pageMetadata } from '../../../lib/site';
 import { curatedProjects } from '../../../store/portfolioData';
 
 export const dynamicParams = false;
@@ -13,12 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ name: str
   const { name } = await params;
   const project = find(name);
   if (!project) return {};
-  return {
-    title: project.displayName,
-    description: project.description,
-    alternates: { canonical: `/project/${project.id}` },
-    openGraph: { title: `${project.displayName} — Kehinde Razaq`, description: project.description, url: `/project/${project.id}` },
-  };
+  return pageMetadata(project.displayName, project.description, `/project/${project.id}`);
 }
 
 export default async function Page({ params }: { params: Promise<{ name: string }> }) {

@@ -10,3 +10,11 @@ next-env.d.ts
 .vscode/*
 *.log
 AGENTS.md
+
+# Playwright
+/test-results/
+/playwright-report/
+/lighthouse-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ExperienceDetail } from '../../../views/ExperienceDetail';
+import { pageMetadata } from '../../../lib/site';
 import { portfolioConfig } from '../../../store/portfolioData';
 
 export const dynamicParams = false;
@@ -12,11 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const job = find(id);
   if (!job) return {};
-  return {
-    title: `${job.company}, ${job.title}`,
-    description: job.desc,
-    alternates: { canonical: `/experience/${job.id}` },
-  };
+  return pageMetadata(`${job.company}, ${job.title}`, job.desc, `/experience/${job.id}`);
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {

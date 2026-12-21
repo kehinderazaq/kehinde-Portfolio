@@ -8,50 +8,49 @@ import { ProjectIndex } from '../components/ProjectIndex';
 import { Reveal } from '../components/Reveal';
 import { ShotStrip, TextTicker } from '../components/Marquee';
 import { curatedProjects, portfolioConfig } from '../store/portfolioData';
-import { notes } from '../store/notes';
 
 const stats = [
-  { value: '30%', label: 'faster app performance', where: 'Fanful' },
   { value: '25%', label: 'faster PostgreSQL queries', where: 'Konvato' },
-  { value: '5,000+', label: 'active users on live REST data', where: 'Fanful' },
-  { value: '20+', label: 'reusable UI components built', where: 'Weddn' },
+  { value: '5+', label: 'server-side features and secure REST APIs', where: 'Konvato' },
+  { value: '15%', label: 'shorter deployment cycles', where: 'Konvato' },
+  { value: '30%', label: 'faster app performance', where: 'Fanful' },
 ];
 
 const layers = [
   {
-    id: 'interface', tag: 'Front', title: 'Interfaces people trust on first click',
-    copy: 'I build fast, accessible React products where every state is designed: loading, empty, error and success. The result feels finished, not assembled.',
-    points: ['12+ production features shipped across three app tracks', 'Reusable component systems that speed up every later feature', 'Responsive, accessible and cross-browser by default', 'Live REST data flows serving 5,000+ active users'],
-    proof: [['30%', 'faster app performance'], ['20%', 'faster page loads'], ['20+', 'reusable components']],
-    tools: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Chakra UI', 'Accessibility'],
-  },
-  {
     id: 'backend', tag: 'Back', title: 'Backends that stay up under pressure',
-    copy: 'My strongest ground. I design secure C# and .NET Core services and RESTful APIs with clear contracts, so the front end, the data and the business rules all line up.',
-    points: ['Secure RESTful APIs with authentication and validation built in', 'Microservice-style server features designed to scale', 'Refactored four core components for readability and maintainability', 'ASP.NET Core server-side logic, structured to stay maintainable'],
-    proof: [['5+', 'services and APIs shipped'], ['4', 'core components refactored'], ['4 yrs', 'working with backend']],
+    copy: 'I design secure C# and .NET Core services and RESTful APIs with clear contracts, so the front end, the data and the business rules all line up.',
+    points: ['Secure RESTful APIs with authentication and validation built in', 'Microservice-style server features designed to scale'],
+    proof: [['4', 'core components refactored at Konvato'], ['10%', 'lower infrastructure costs at Konvato']],
     tools: ['C#', '.NET Core', 'ASP.NET Core', 'REST API design', 'Microservices', 'Authentication'],
   },
   {
     id: 'data', tag: 'Data', title: 'Data that answers fast and stays clean',
     copy: 'Slow queries quietly kill products. I shape PostgreSQL schemas and tune the queries behind them so pages and APIs respond quickly as the data grows.',
     points: ['Schema design that models the real business', 'Query profiling and optimisation on complex reports', 'Data flows that stay consistent between API and interface'],
-    proof: [['25%', 'faster complex queries'], ['1.2s', 'cut from page loads']],
+    proof: [['1.2s', 'cut from page loads at Weddn']],
     tools: ['PostgreSQL', 'Relational schema design', 'Query optimisation'],
   },
   {
-    id: 'ai', tag: 'AI', title: 'AI-powered and built to scale',
-    copy: 'I use AI as an engineering multiplier, not a shortcut: prompt engineering, AI-driven workflows and AI-assisted refactoring shorten delivery while the architecture stays ready to scale.',
-    points: ['AI-driven workflows that accelerate development cycles', 'Prompt engineering and AI-assisted refactoring, always reviewed by a human', 'Architecture aligned with cloud principles to keep systems scalable and costs down', 'Fast to upskill: from front end to .NET backend, now deepening it with an MSc'],
-    proof: [['15%', 'shorter deployment cycles'], ['10%', 'lower infrastructure overhead'], ['25%', 'faster queries as data grows']],
-    tools: ['AI-driven workflows', 'Prompt engineering', 'AI-assisted refactoring', 'Microservices', 'Azure'],
+    id: 'interface', tag: 'Front', title: 'Interfaces people trust on first click',
+    copy: 'I build fast, accessible React products where every state is designed: loading, empty, error and success. The result feels finished, not assembled.',
+    points: ['12+ front-end features built at Fanful across three app tracks', 'Responsive, accessible and cross-browser by default', 'Live REST data flows for 5,000+ active users at Fanful'],
+    proof: [['20%', 'faster page loads at Fanful'], ['20+', 'reusable components at Weddn']],
+    tools: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Chakra UI', 'Accessibility'],
+  },
+  {
+    id: 'ai', tag: 'AI', title: 'AI and automation that remove manual work',
+    copy: 'I build n8n workflows and AI agents that handle enquiries, move data between tools and run on schedule. I also use AI in my own development, with every change reviewed.',
+    points: ['n8n pipelines with webhooks, API nodes, cron triggers and error handling', 'AI agents with tool calling, memory and RAG over a knowledge base', 'Data synced across databases, spreadsheets, CRMs and payment gateways', 'Prompt engineering and AI-assisted refactoring, always reviewed by me'],
+    proof: [],
+    tools: ['n8n', 'AI agents', 'RAG', 'Tool calling', 'LLM APIs', 'Prompt engineering'],
   },
   {
     id: 'quality', tag: 'Ship', title: 'Tested, reviewed, then shipped',
     copy: 'I treat testing as part of building, not a last step. Bugs are traced to the root cause, behaviour is proven with tests, and releases are small enough to trust.',
-    points: ['Wrote comprehensive test cases that reached 90%+ coverage at Fanful', 'Playwright browser tests and n8n automations built in my own projects', 'AI-assisted test generation, with every test read and checked by me', 'Complex bugs diagnosed to root cause; peer reviews and sprint planning that cut technical debt'],
-    proof: [['90%+', 'test coverage achieved'], ['15%', 'shorter deployment cycles'], ['0', 'design regressions on pixel-perfect builds']],
-    tools: ['Test cases', 'Playwright', 'n8n', 'AI-assisted testing', 'Git / GitHub', 'Agile / Scrum'],
+    points: ['Playwright tests that follow real guest journeys across Chromium, Firefox and WebKit', 'Accessibility, speed and search checks before release, then smoke tests on the live site', 'AI-assisted test generation, with every test read and checked by me', 'Complex bugs diagnosed to root cause; peer reviews and sprint planning that cut technical debt'],
+    proof: [['90%+', 'test coverage at Fanful']],
+    tools: ['Playwright', 'Visual regression', 'axe-core', 'Lighthouse', 'CI/CD', 'Git / GitHub', 'Agile / Scrum'],
   },
 ];
 
@@ -108,7 +107,7 @@ const StackSection = () => {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="stack-copy">{layer.copy}</p>
-            <div className="stack-proof">{layer.proof.map(([value, label]) => <div key={label}><b className="display">{value}</b><small>{label}</small></div>)}</div>
+            {layer.proof.length > 0 && <div className="stack-proof">{layer.proof.map(([value, label]) => <div key={label}><b className="display">{value}</b><small>{label}</small></div>)}</div>}
             <ul>{layer.points.map((point) => <li key={point}>{point}</li>)}</ul>
             <div className="stack-chips">{layer.tools.map((tool) => <span key={tool} className="mono">{tool}</span>)}</div>
           </motion.div>
@@ -140,17 +139,16 @@ export const LandingPage = () => (
         </motion.h1>
         <div className="hero-bottom">
           <div>
-            <p className="hero-tag">Full-stack developer. <em>I build web products people use to book, plan and connect, from the interface to the database.</em></p>
+            <p className="hero-tag">Full-stack developer. <em>I build full products, end to end: the backend first, then the interface, plus the automations that run behind them.</em></p>
             <div className="hero-actions">
               <Link className="btn" href="/projects">View work <IconArrowUpRight size={18} /></Link>
               <a className="btn btn--ghost" href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">Résumé <IconDownload size={18} /></a>
             </div>
           </div>
           <dl className="spec">
-            <div><dt>Role</dt><dd>{portfolioConfig.role}</dd></div>
-            <div><dt>Stack</dt><dd>React, TypeScript, C#, .NET, PostgreSQL</dd></div>
-            <div><dt>Based</dt><dd>{portfolioConfig.location}</dd></div>
-            <div><dt>Open to</dt><dd>Full-stack roles · remote or hybrid</dd></div>
+            <div><dt>Now</dt><dd>{portfolioConfig.experience[0].title} at {portfolioConfig.experience[0].company}</dd></div>
+            <div><dt>Stack</dt><dd>C#, .NET, PostgreSQL, React, TypeScript, n8n</dd></div>
+            <div><dt>Based</dt><dd>{portfolioConfig.location} · remote or hybrid</dd></div>
           </dl>
         </div>
       </div>
@@ -165,10 +163,10 @@ export const LandingPage = () => (
           <Link className="link-arrow" href="/projects">All projects <IconArrowUpRight size={18} /></Link>
         </div>
       </Reveal>
-      <ProjectIndex projects={curatedProjects} />
+      <ProjectIndex projects={curatedProjects.slice(0, 4)} />
     </section>
 
-    <TextTicker items={['React', 'TypeScript', 'C#', '.NET', 'PostgreSQL', 'REST APIs', 'Stripe', 'Supabase']} />
+    <TextTicker items={['C#', '.NET', 'PostgreSQL', 'REST APIs', 'React', 'TypeScript', 'n8n', 'AI agents', 'Supabase', 'Stripe']} />
 
     <section className="section wrap">
       <Reveal>
@@ -186,39 +184,8 @@ export const LandingPage = () => (
 
     <section className="section wrap" style={{ paddingTop: 0 }}>
       <Reveal><div className="section-head"><h2 className="display">How I work<br /><em>across the stack.</em></h2></div></Reveal>
-      <Reveal><p className="stack-lede">Most developers are strong on one layer. I own the whole path, from the interface, through the API and the database, to a tested release.</p></Reveal>
+      <Reveal><p className="stack-lede">Most developers are strong on one layer. I own the whole path, from the database and the API, through to the interface and a tested release. At Konvato, I built the complete Beneficiary feature that way.</p></Reveal>
       <StackSection />
-      <Reveal>
-        <div className="stack-cta">
-          <div>
-            <h3 className="display">Need someone who can own a feature from database to release?</h3>
-            <p>I'm open to full-stack roles in the UK, remote or hybrid. Have a look at the work, or start the conversation.</p>
-          </div>
-          <div className="row-actions">
-            <Link className="btn" href="/projects">See the work <IconArrowUpRight size={18} /></Link>
-            <Link className="btn btn--ghost" href="/contact">Let's talk</Link>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-
-    <section className="section wrap" style={{ paddingTop: 0 }}>
-      <Reveal>
-        <div className="section-head">
-          <h2 className="display">Latest notes</h2>
-          <Link className="link-arrow" href="/notes">All notes <IconArrowUpRight size={18} /></Link>
-        </div>
-        <div className="notes">
-          {notes.slice(0, 2).map((note) => (
-            <Link key={note.id} href="/notes" className="note">
-              <div className="note-link-row">
-                <span className="mono">{note.date}</span>
-                <div><h3>{note.title}</h3><p style={{ color: 'var(--muted)', marginTop: 8 }}>{note.summary}</p></div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Reveal>
     </section>
   </>
 );

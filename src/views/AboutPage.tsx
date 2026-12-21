@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { IconArrowUpRight, IconDownload } from '@tabler/icons-react';
 import { PageWrapper } from '../components/PageWrapper';
+import { Portrait } from '../components/Portrait';
 import { Reveal } from '../components/Reveal';
 import { portfolioConfig } from '../store/portfolioData';
 
@@ -16,8 +17,8 @@ const values = [
 export const AboutPage = () => (
   <PageWrapper
     eyebrow="About"
-    title="A full-stack developer with an eye for design."
-    subtitle="I connect product thinking, front-end craft and dependable backend engineering."
+    title="A full-stack developer with a backend core."
+    subtitle="My core is the backend: C# and .NET Core services, secure REST APIs and PostgreSQL. I also build the React front end, so one person can take a feature all the way through."
   >
     <Reveal>
       <p className="ab-statement">
@@ -27,11 +28,7 @@ export const AboutPage = () => (
 
     <div className="ab-bento">
       <Reveal className="ab-cell ab-id">
-        <div className="ab-card ab-card--mark" aria-hidden="true">
-          <span className="mono">{portfolioConfig.location}</span>
-          <b>KR</b>
-          <span className="mono">{portfolioConfig.role}</span>
-        </div>
+        <Portrait />
       </Reveal>
 
       <Reveal delay={0.06} className="ab-cell ab-story">
@@ -45,8 +42,8 @@ export const AboutPage = () => (
       <Reveal delay={0.12} className="ab-cell ab-now">
         <div className="ab-card">
           <span className="mono"><i className="status-dot" /> Right now</span>
-          <h3>C# and .NET services at Konvato</h3>
-          <p>Finishing an MSc in Computer Science and Technology at Ulster University.</p>
+          <h3>Full-Stack Engineer at Konvato</h3>
+          <p>Freelancing on n8n automations and brochure websites, and studying for an MSc in Computer Science and Technology at Ulster University. I am open to my next role as well as new projects.</p>
         </div>
       </Reveal>
 
@@ -63,7 +60,7 @@ export const AboutPage = () => (
 
       <Reveal delay={0.24} className="ab-cell ab-cta">
         <div className="ab-card ab-card--light">
-          <h3>Want the short version?</h3>
+          <h3>Hiring? Here is the short version.</h3>
           <div className="row-actions">
             <a className="btn" href="/Kehinde-Razaq-CV.pdf" download="Kehinde-Razaq-CV.pdf">Résumé <IconDownload size={18} /></a>
             <Link className="btn btn--ghost" href="/experience">My journey <IconArrowUpRight size={18} /></Link>

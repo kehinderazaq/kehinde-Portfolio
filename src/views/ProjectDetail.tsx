@@ -41,7 +41,7 @@ export const ProjectDetail = ({ name }: { name: string }) => {
             <dt className="mono">Links</dt>
             <dd style={{ display: 'grid', gap: 6 }}>
               {project.liveUrl && <a className="link-arrow" href={project.liveUrl} target="_blank" rel="noreferrer" style={{ width: 'max-content' }}>Live site <IconArrowUpRight size={16} /></a>}
-              {!project.liveUrl && <span style={{ color: 'var(--muted)' }}>Private work</span>}
+              {!project.liveUrl && <span style={{ color: 'var(--muted)' }}>Not public yet</span>}
             </dd>
           </div>
         </dl>
@@ -61,13 +61,20 @@ export const ProjectDetail = ({ name }: { name: string }) => {
           </div>
           <div className="prose">
             <h2>{project.description}</h2>
-            <p>{project.buildNote}</p>
+            <p>{project.problem}</p>
           </div>
         </div>
 
         <h2 className="display block-title">What I built</h2>
         <div className="list">
           {project.contribution.map((item, i) => (
+            <div key={item}><span className="mono">0{i + 1}</span><h3>{item}</h3></div>
+          ))}
+        </div>
+
+        <h2 className="display block-title">The result</h2>
+        <div className="list">
+          {project.result.map((item, i) => (
             <div key={item}><span className="mono">0{i + 1}</span><h3>{item}</h3></div>
           ))}
         </div>

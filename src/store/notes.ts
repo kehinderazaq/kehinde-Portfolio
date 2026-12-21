@@ -28,17 +28,17 @@ export const notes: Note[] = [
     body: [
       'SWG Lounge is a restaurant and bar in Manchester. The platform has three parts: a guest website, a staff dashboard and an API that connects them. The menu guests see is controlled from the dashboard, so staff change it once and the website follows.',
       'Guests can browse the live menu, book a table with individual seat picking, and order for collection, delivery or dine-in, paying through Stripe hosted checkout. Staff get a floor plan, kitchen display, reservations timeline, stock and role-based access.',
-      'The stack: React, TypeScript and Tailwind CSS on both front ends, with a .NET API behind them. A Playwright suite runs the full guest journeys, from menu to paid order and from booking to a table clash, on desktop and a phone viewport.',
+      'The stack: React, TypeScript and Tailwind CSS on both front ends, with a .NET API behind them. A Playwright suite runs the guest journeys up to payment, including what happens when two bookings clash, on desktop and a phone viewport.',
       'It is a personal build that I designed and coded myself. It runs locally for now, so there is no public link yet.',
     ],
   },
   {
     id: 'konvato-backend-work',
     date: 'Oct 2026',
-    title: 'Backend work on a stablecoin to fiat platform',
+    title: 'Full-stack work on a crypto-to-naira platform',
     summary: 'What I build at Konvato, and what I focus on when the work involves money.',
     body: [
-      'Konvato is a platform for converting stablecoins such as USDT and USDC into fiat. I work on the backend in C# and .NET Core: server-side features, microservices and secure REST APIs.',
+      'Konvato is a fintech platform for turning crypto into naira. I built its Beneficiary feature end to end, from the user interface to the backend flow, APIs and database. Much of my other work there is in C# and .NET Core: server-side features, microservices and secure REST APIs.',
       'On the data side I design relational schemas and tune PostgreSQL queries, which made complex queries about 25% faster. I also refactored four core components so the code is easier to read and change.',
       'When a product moves money, I put the most care into validation, authentication and clear error handling. A small gap there costs far more than anywhere else.',
     ],
