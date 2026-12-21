@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "playwright test",
+    "test:visual:update": "playwright test tests/visual.spec.ts --project=chromium --update-snapshots",
+    "test:smoke": "playwright test -c playwright.smoke.config.ts",
+    "perf": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.55.0",
@@ -16,9 +20,12 @@
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.14.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "lighthouse": "^13.9.1",
     "typescript": "~5.9.3"
   }
 }

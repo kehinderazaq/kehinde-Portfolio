@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../lib/site';
 import { ContactPage } from '../../views/ContactPage';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Get in touch about full-stack roles in the UK, remote or hybrid.',
-  alternates: { canonical: '/contact' },
-};
+export const metadata = pageMetadata(
+  'Contact',
+  'Hire Kehinde Razaq for a developer role, or start a freelance project. Backend, full-stack, front-end and automation, UK-based, remote or hybrid.',
+  '/contact',
+);
 
 export default function Page() {
   return <ContactPage />;

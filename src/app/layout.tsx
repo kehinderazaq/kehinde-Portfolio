@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { siteDescription, siteName, siteTitle, siteUrl } from '../lib/site';
+import { shareImage, siteDescription, siteName, siteTitle, siteUrl } from '../lib/site';
 import { portfolioConfig } from '../store/portfolioData';
 import Shell from './Shell';
 import '../styles.css';
+
+// Weights are listed on purpose: regular Inter Tight text shows as 500, which is the intended look.
+// Downloaded once at build time and served from this site, so a slow Google never holds up a page.
+const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-inter' });
+const interTight = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-inter-tight' });
+const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -11,7 +18,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   applicationName: siteName,
   authors: [{ name: siteName, url: siteUrl }],
-  keywords: ['full-stack developer', 'React', 'TypeScript', 'C#', '.NET', 'PostgreSQL', 'UK', 'portfolio'],
+  keywords: ['full-stack developer', 'React', 'TypeScript', 'C#', '.NET', 'PostgreSQL', 'n8n', 'AI automation', 'UK', 'hire full-stack developer', 'freelance developer', 'portfolio'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -20,9 +27,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     url: '/',
     locale: 'en_GB',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `${siteName} — Full-stack developer` }],
+    images: [shareImage],
   },
-  twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription, images: ['/og.jpg'] },
+  twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription, images: [shareImage.url] },
   robots: { index: true, follow: true },
 };
 
@@ -45,24 +52,20 @@ const person = {
   email: `mailto:${portfolioConfig.email}`,
   sameAs: [portfolioConfig.socials.github, portfolioConfig.socials.linkedin],
   address: { '@type': 'PostalAddress', addressCountry: 'GB' },
-  knowsAbout: ['React', 'TypeScript', 'C#', '.NET', 'PostgreSQL'],
+  knowsAbout: ['React', 'TypeScript', 'C#', '.NET', 'PostgreSQL', 'Supabase', 'n8n', 'AI automation'],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // Shown in development so it can be previewed; in production it needs a real webhook.
+  const chatEnabled = process.env.NODE_ENV === 'development' || Boolean(process.env.N8N_CHAT_WEBHOOK_URL);
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${jetBrainsMono.variable}`} data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </head>
       <body>
-        <Shell>{children}</Shell>
+        <Shell chatEnabled={chatEnabled}>{children}</Shell>
       </body>
     </html>
   );

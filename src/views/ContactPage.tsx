@@ -12,16 +12,20 @@ import {
 import { PageWrapper } from '../components/PageWrapper';
 import { portfolioConfig } from '../store/portfolioData';
 
-const PROJECT_TYPES = [
-  'Product interface',
+const ENQUIRY_TYPES = [
+  'Job offer or contract role',
   'Frontend development',
   'Full-stack web application',
   'Backend / API development',
+  'n8n automation / AI agent',
   'Something else',
 ] as const;
 
 export const ContactPage = () => {
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const [draftHref, setDraftHref] = useState('');
   const formHeadingId = useId();
   const nameId = useId();
   const emailId = useId();
@@ -44,23 +48,38 @@ export const ContactPage = () => {
     window.setTimeout(() => setCopied(false), 1800);
   };
 
-  const sendMessage = (event: FormEvent<HTMLFormElement>) => {
+  const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get('name') ?? '');
-    const email = String(data.get('email') ?? '');
-    const project = String(data.get('project') ?? 'A new project');
-    const message = String(data.get('message') ?? '');
-    const subject = encodeURIComponent(`${project} — enquiry from ${name}`);
-    const body = encodeURIComponent(`Hi Kehinde,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`);
-    window.location.href = `mailto:${portfolioConfig.email}?subject=${subject}&body=${body}`;
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error);
+      }
+      form.reset();
+      setStatus('sent');
+    } catch (reason) {
+      const subject = encodeURIComponent(`${fields.project ?? 'New message'} — enquiry from ${fields.name}`);
+      const body = encodeURIComponent(`Hi Kehinde,\n\n${fields.message}\n\nFrom: ${fields.name}\nEmail: ${fields.email}`);
+      setDraftHref(`mailto:${portfolioConfig.email}?subject=${subject}&body=${body}`);
+      setError((reason instanceof Error && !(reason instanceof TypeError) && reason.message) || 'Your message could not be sent.');
+      setStatus('error');
+    }
   };
 
   return (
     <PageWrapper
       eyebrow="Contact"
-      title="Let's build something useful."
-      subtitle="Have a product idea, or a team that needs another developer? My inbox is open."
+      title="Offer me a role, or bring me a project."
+      subtitle="Hiring? Tell me about the team and the role. Building something? Tell me what it needs to do. Both come straight to me."
     >
       <a className="contact-mail" href={`mailto:${portfolioConfig.email}`}>
         {portfolioConfig.email}<IconArrowUpRight size={44} aria-hidden="true" />
@@ -68,7 +87,7 @@ export const ContactPage = () => {
 
       <div className="contact-grid">
         <div className="facts">
-          <div><span className="mono">Based in</span><strong style={{ fontWeight: 500 }}>{portfolioConfig.location}</strong></div>
+          <div><span className="mono">Based in</span><strong style={{ fontWeight: 500 }}>{portfolioConfig.location} · remote or hybrid</strong></div>
           <div><span className="mono">Phone</span><a href={portfolioConfig.phoneHref}>{portfolioConfig.phone}</a></div>
           <div><span className="mono">Availability</span><strong style={{ fontWeight: 500 }}>{portfolioConfig.availability}</strong></div>
           <div>
@@ -87,14 +106,17 @@ export const ContactPage = () => {
             <div className="contact-form-meta">
               <span className="contact-badge">
                 <i className="status-dot" aria-hidden="true" />
-                Start a project
+                Roles and projects
               </span>
               <span className="mono">Usually replies within 24h</span>
             </div>
-            <h2 id={formHeadingId} className="contact-form-title">Send a brief</h2>
+            <h2 id={formHeadingId} className="contact-form-title">Start the conversation</h2>
           </div>
 
           <form className="contact-form" onSubmit={sendMessage} aria-labelledby={formHeadingId}>
+            <div className="visually-hidden" aria-hidden="true">
+              <label>Website <input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
+            </div>
             <div className="field-row">
               <div className="field">
                 <label htmlFor={nameId}>
@@ -130,9 +152,9 @@ export const ContactPage = () => {
             </div>
 
             <fieldset className="project-fieldset">
-              <legend>What are you looking to build?</legend>
+              <legend>What brings you here?</legend>
               <div className="project-options">
-                {PROJECT_TYPES.map((type) => (
+                {ENQUIRY_TYPES.map((type) => (
                   <label key={type} className="project-option">
                     <input className="visually-hidden" type="radio" name="project" value={type} />
                     <span className="project-option-label">{type}</span>
@@ -149,18 +171,19 @@ export const ContactPage = () => {
               <textarea
                 id={messageId}
                 name="message"
-                placeholder="A little context and where you need help..."
+                placeholder="The role and the team, or the project and where you need help..."
                 rows={5}
                 required
               />
             </div>
 
             <div className="contact-form-foot">
-              <button className="btn contact-submit" type="submit">
-                Open email draft <IconSend size={18} aria-hidden="true" />
+              <button className="btn contact-submit" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send message'} <IconSend size={18} aria-hidden="true" />
               </button>
-              <p className="small">
-                This opens your email app with everything filled in. You stay in control of the final message.
+              <p className="small" role="status">
+                {status === 'sent' && 'Thanks, your message has been sent. I will reply by email.'}
+                {status === 'error' && <>{error} <a href={draftHref}>Send it from your email app instead</a>.</>}
               </p>
             </div>
           </form>

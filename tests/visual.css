@@ -1,0 +1,2 @@
+/* Hidden only in screenshots: these come and go between dev and production. */
+.chat, nextjs-portal { display: none !important; }

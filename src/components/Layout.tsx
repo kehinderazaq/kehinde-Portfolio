@@ -24,8 +24,11 @@ const routes = [
   { to: '/about', label: 'About', note: 'Background and education' },
   { to: '/experience', label: 'Journey', note: 'Roles and impact' },
   { to: '/skills', label: 'Toolkit', note: 'Tools and process' },
-  { to: '/contact', label: 'Contact', note: 'Say hello' },
+  { to: '/contact', label: 'Contact', note: 'Offer a role or start a project' },
 ];
+
+// The menu is only in the HTML once opened, so these pages need a link search engines can see.
+const footerRoutes = routes.filter((route) => ['/about', '/experience', '/skills', '/notes'].includes(route.to));
 
 const sectionFor = (path: string) => {
   if (path === '/') return routes[0];
@@ -55,6 +58,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const close = useCallback(() => setOpen(false), []);
+
+  // Next.js does not scroll when a link points at the page you are already on.
+  const topIfHere = (to: string) => {
+    if (to === pathname) window.scrollTo({ top: 0 });
+  };
 
   useEffect(() => {
     setTime(readTime());
@@ -139,10 +147,10 @@ export const Layout = ({ children }: { children: ReactNode }) => {
       <Cursor />
 
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="Kehinde Razaq, home">
+        <Link className="brand" href="/" aria-label="Kehinde Razaq Full-stack developer, home" onClick={() => topIfHere('/')}>
           <Mark />
           <span className="brand-text">
-            <strong>Kehinde Razaq</strong>
+            <strong>Kehinde Razaq</strong>{' '}
             <small>Full-stack developer</small>
           </span>
         </Link>
@@ -213,7 +221,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.25 + i * 0.045, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <Link href={route.to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={close}>
+                      <Link href={route.to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { close(); topIfHere(route.to); }}>
                         <span className="menu-label">{route.label}</span>
                         <span className="menu-note">{route.note}</span>
                         <IconArrowUpRight size={22} aria-hidden="true" />
@@ -258,14 +266,18 @@ export const Layout = ({ children }: { children: ReactNode }) => {
       </AnimatePresence>
 
       <div className="rail" aria-hidden="true"><motion.i style={{ scaleY: progress }} /></div>
-      <p className="pct" aria-hidden="true">{String(pct).padStart(3, '0')}%</p>
+      <p className="pct" aria-hidden="true">{pct > 0 && `${String(pct).padStart(3, '0')}%`}</p>
 
       <main id="main-content">{children}</main>
 
       <footer className="site-footer">
         <div className="wrap">
-          <p className="mono" style={{ marginBottom: 24 }}>{portfolioConfig.availability}</p>
           <Link className="footer-cta" href="/contact">Let&apos;s talk.</Link>
+          <nav className="footer-nav mono" aria-label="Footer">
+            {footerRoutes.map((route) => (
+              <Link key={route.to} href={route.to} onClick={() => topIfHere(route.to)}>{route.label}</Link>
+            ))}
+          </nav>
           <div className="footer-row">
             <span className="mono">© {new Date().getFullYear()} Kehinde Razaq</span>
             <div className="socials mono">
