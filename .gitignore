@@ -1,17 +1,22 @@
+# Dependencies and builds
 node_modules
 .next
 out
 next-env.d.ts
 *.tsbuildinfo
+
+# Local settings
 .env*.local
 .vercel
+AGENTS.md
+
+# Editors and system files
 .DS_Store
 .idea
 .vscode/*
 *.log
-AGENTS.md
 
-# Playwright
+# Test and performance reports
 /test-results/
 /playwright-report/
 /lighthouse-report/
