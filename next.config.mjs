@@ -17,6 +17,8 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Stops Next.js looking at lockfiles outside this project.
+  turbopack: { root: import.meta.dirname },
   async headers() {
     return [
       {
