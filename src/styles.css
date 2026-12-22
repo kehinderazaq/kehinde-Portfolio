@@ -315,7 +315,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contact-mail:hover { border-color: var(--text); }
 /* keep the address on one line */
 @media (max-width: 480px) {
-  .contact-mail { gap: 10px; font-size: min(var(--t-2xl), 6.4vw); }
+  .contact-mail { gap: 10px; font-size: min(var(--t-2xl), 5.6vw); white-space: nowrap; word-break: normal; }
   .contact-mail svg { flex: none; width: 28px; height: 28px; }
 }
 .contact-grid { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: clamp(32px, 6vw, 88px); margin-top: 64px; align-items: start; }
