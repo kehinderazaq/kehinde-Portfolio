@@ -55,9 +55,13 @@ export const text = (value: unknown) => (typeof value === 'string' ? value.trim(
 /** Posts JSON to an n8n webhook and returns the raw response text. Throws on failure. */
 export const callN8n = async (url: string, payload: unknown, timeoutMs: number) => {
   const secret = process.env.N8N_WEBHOOK_SECRET;
+  // Webhook nodes check the header; the Chat Trigger only supports Basic Auth (user "website", password = secret).
+  const auth = secret
+    ? { 'x-webhook-secret': secret, Authorization: `Basic ${Buffer.from(`website:${secret}`).toString('base64')}` }
+    : {};
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(secret ? { 'x-webhook-secret': secret } : {}) },
+    headers: { 'Content-Type': 'application/json', ...auth },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(timeoutMs),
   });
