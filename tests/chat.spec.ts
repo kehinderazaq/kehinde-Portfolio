@@ -57,3 +57,54 @@ test('Escape closes the chat', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
 });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('the chat takes over the screen until it is closed', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    await openChat(page);
+    const panel = page.getByRole('dialog', { name: /AI assistant/ });
+    await expect(panel).toBeInViewport({ ratio: 1 });
+
+    // The page behind is locked: it cannot scroll and its controls are out of reach.
+    await expect(page.locator('body')).toHaveCSS('position', 'fixed');
+    const menuButton = page.getByRole('button', { name: 'Menu' });
+    expect(await menuButton.evaluate((element) => element.closest('[inert]') !== null)).toBe(true);
+    await page.getByLabel('Your message').fill('Hello');
+    await page.getByLabel('Your message').blur(); // the keyboard closing
+    await page.mouse.wheel(0, 600);
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await page.getByLabel('Your message').focus(); // typing again
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('body')).toHaveCSS('position', 'fixed');
+
+    // Closing gives the page back, at the same scroll position.
+    await page.getByRole('button', { name: 'Close chat' }).click();
+    await expect(panel).toBeHidden();
+    await expect(page.locator('body')).not.toHaveCSS('position', 'fixed');
+    expect(await menuButton.evaluate((element) => element.closest('[inert]') !== null)).toBe(false);
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(900);
+  });
+
+  test('Tab stays inside the chat', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Tab skips links in Safari by default');
+    await page.goto('/');
+    await openChat(page);
+    const panel = page.getByRole('dialog', { name: /AI assistant/ });
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press('Tab');
+      expect(await panel.evaluate((element) => element.contains(document.activeElement))).toBe(true);
+    }
+  });
+});
+
+test('on a computer the page stays usable while the chat is open', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await openChat(page);
+  await expect(page.getByRole('dialog', { name: /AI assistant/ })).toBeVisible();
+  await expect(page.locator('body')).not.toHaveCSS('position', 'fixed');
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+});
