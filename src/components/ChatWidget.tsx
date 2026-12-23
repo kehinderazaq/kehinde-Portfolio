@@ -53,6 +53,7 @@ export const ChatWidget = () => {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [unread, setUnread] = useState(false);
+  const [phone, setPhone] = useState(false);
   const sessionId = useRef('');
   const nextId = useRef(1);
   const openRef = useRef(open);
@@ -99,13 +100,31 @@ export const ChatWidget = () => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: messages.length > 1 ? 'smooth' : 'auto' });
   }, [messages, busy, open]);
 
-  // Full-screen on phones: stop the page behind from scrolling, and fit the panel above the keyboard.
+  // Track whether the chat should behave as a full-screen modal (phones) or a floating panel.
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  // On phones the chat takes over the screen: the page behind cannot scroll, be tapped or take focus
+  // until the chat is closed, and the panel always fits the space above the keyboard.
   useEffect(() => {
     const panel = panelRef.current;
-    if (!open || !panel || !window.matchMedia(PHONE).matches) return;
-    const { body } = document;
-    const previous = body.style.overflow;
-    body.style.overflow = 'hidden';
+    const chat = panel?.parentElement;
+    if (!open || !phone || !panel || !chat) return;
+
+    const { body, documentElement: root } = document;
+    const scrollY = window.scrollY;
+    const saved = { body: body.style.cssText, root: root.style.overscrollBehavior };
+    Object.assign(body.style, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' });
+    root.style.overscrollBehavior = 'none';
+
+    const background = [...body.children].filter((element) => !element.contains(chat) && !element.hasAttribute('inert'));
+    background.forEach((element) => element.setAttribute('inert', ''));
+
     const viewport = window.visualViewport;
     const fit = () => {
       if (!viewport) return;
@@ -115,14 +134,18 @@ export const ChatWidget = () => {
     fit();
     viewport?.addEventListener('resize', fit);
     viewport?.addEventListener('scroll', fit);
+
     return () => {
-      body.style.overflow = previous;
-      panel.style.removeProperty('height');
-      panel.style.removeProperty('top');
       viewport?.removeEventListener('resize', fit);
       viewport?.removeEventListener('scroll', fit);
+      panel.style.removeProperty('height');
+      panel.style.removeProperty('top');
+      background.forEach((element) => element.removeAttribute('inert'));
+      body.style.cssText = saved.body;
+      root.style.overscrollBehavior = saved.root;
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
     };
-  }, [open]);
+  }, [open, phone]);
 
   // Grow the message box with its text, up to a few lines.
   useLayoutEffect(() => {
@@ -201,9 +224,9 @@ export const ChatWidget = () => {
     }
   };
 
-  // While the chat fills the screen, keep Tab inside it.
+  // While the chat fills the screen, Tab wraps around inside it instead of leaving the page.
   const onPanelKey = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key !== 'Tab' || !window.matchMedia(PHONE).matches || !panelRef.current) return;
+    if (event.key !== 'Tab' || !phone || !panelRef.current) return;
     const items = panelRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], textarea, [tabindex="0"]');
     const first = items[0];
     const last = items[items.length - 1];
@@ -229,6 +252,7 @@ export const ChatWidget = () => {
           className="chat-panel"
           role="dialog"
           aria-label="Chat with Kehinde's AI assistant"
+          aria-modal={phone || undefined}
           tabIndex={-1}
           onKeyDown={onPanelKey}
         >
